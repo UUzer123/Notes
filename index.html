@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mes notes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1012">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{color-scheme:dark;--bg:#0f1012;--card:#1a1c1f;--line:#2a2d32;--txt:#eceef0;--mut:#8d929a;--acc:#8ab4ff}
 *{box-sizing:border-box;margin:0}
@@ -216,6 +220,7 @@ $("tools").onclick=()=>{const o=$("bar").hidden;$("bar").hidden=!o;$("tools").se
 $("back").onclick=()=>go(0);
 $("add").onsubmit=e=>{e.preventDefault();const v=$("name").value.trim();if(v){data.push({name:v,notes:[]});save();grid()}$("name").value="";$("add").hidden=true};
 grid();files();open();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
